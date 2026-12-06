@@ -47,8 +47,8 @@ def generate_noisy_hint(Q, alpha, beta, is_permutation=False):
     Generates a noisy hint for the given matrix Q.
 
     :param Q: The original matrix (generator matrix)
-    :param alpha: Probability of 0 flipping to a random element in the field, different from 0
-    :param beta: Probability of a random element flipping to 0
+    :param alpha: Probability that a zero entry becomes a random nonzero element of the field (0 -> 1 for a permutation matrix)
+    :param beta: Probability that a nonzero entry becomes 0 (1 -> 0 for a permutation matrix)
     :return: A noisy hint matrix
     """
     # Obtain the field and dimensions of Q
@@ -58,24 +58,24 @@ def generate_noisy_hint(Q, alpha, beta, is_permutation=False):
     # Create a copy of Q to modify as the hint
     hint = copy.copy(Q)
 
-    # Flip bits with probability alpha
+    # Each entry is affected according to its TRUE value (Q), never according to a value
+    # that was already modified: alpha acts only on zero entries, beta only on nonzero entries.
     for i in range(n):
         for j in range(m):
-            if random() < alpha:
-                # Flip to a random element in the field, different from the current element
-                if is_permutation:
-                    new_value = F(1) if hint[i, j] == F(0) else F(0)
-                else:
-                    new_value = F.random_element()
-                    while new_value == hint[i, j]:
+            if Q[i, j] == F(0):
+                # 0 -> nonzero with probability alpha (0 -> 1 for a permutation matrix)
+                if random() < alpha:
+                    if is_permutation:
+                        hint[i, j] = F(1)
+                    else:
                         new_value = F.random_element()
-                hint[i, j] = new_value
-
-    # Add noise with probability beta
-    for i in range(n):
-        for j in range(m):
-            if random() < beta:
-                hint[i, j] = 0  # Flip to 0 with probability beta
+                        while new_value == F(0):
+                            new_value = F.random_element()
+                        hint[i, j] = new_value
+            else:
+                # nonzero -> 0 with probability beta (1 -> 0 for a permutation matrix)
+                if random() < beta:
+                    hint[i, j] = F(0)
 
     return hint
 
@@ -86,8 +86,8 @@ def generate_bit_channel_hint(Q, q, alpha, beta, bit_width=None):
 
     :param Q: The original matrix (Monomial or Permutation)
     :param q: The size of the finite field
-    :param alpha: Probability of a '1' bit flipping to '0'
-    :param beta: Probability of a '0' bit flipping to '1'
+    :param alpha: Probability of a '0' bit flipping to '1'
+    :param beta: Probability of a '1' bit flipping to '0'
     :param bit_width: (Optional) Exact number of bits used for storage.
                       Defaults to the minimum bits needed for the field size q.
     :return: A nested list of integers representing the noisy matrix
@@ -127,11 +127,11 @@ def generate_bit_channel_hint(Q, q, alpha, beta, bit_width=None):
                 bit = (val >> shift) & 1
 
                 if bit == 1:
-                    # 1 flips to 0 with probability alpha
-                    new_bit = 0 if random() < alpha else 1
+                    # 1 flips to 0 with probability beta
+                    new_bit = 0 if random() < beta else 1
                 else:
-                    # 0 flips to 1 with probability beta
-                    new_bit = 1 if random() < beta else 0
+                    # 0 flips to 1 with probability alpha
+                    new_bit = 1 if random() < alpha else 0
 
                 # Reconstruct the integer bit by bit, MSB first
                 new_val |= (new_bit << shift)
@@ -142,15 +142,15 @@ def generate_bit_channel_hint(Q, q, alpha, beta, bit_width=None):
 
 def _flip_value_bits(val, bit_width, alpha, beta):
     """
-    Flips the bits of a single integer value independently, MSB first: a '1' bit flips to
-    '0' with probability alpha, a '0' bit flips to '1' with probability beta. Shares the
+    Flips the bits of a single integer value independently, MSB first: a '0' bit flips to
+    '1' with probability alpha, a '1' bit flips to '0' with probability beta. Shares the
     exact bit-flip logic used per-entry in generate_bit_channel_hint, factored out so it can
     be reused for a flat list of values instead of a full matrix.
 
     :param val: the raw integer value to leak
     :param bit_width: number of bits used to store val (e.g. 8 for a byte)
-    :param alpha: probability of a '1' bit flipping to '0'
-    :param beta: probability of a '0' bit flipping to '1'
+    :param alpha: probability of a '0' bit flipping to '1'
+    :param beta: probability of a '1' bit flipping to '0'
     :return: the noisy integer obtained after flipping each of the bit_width bits
     """
     new_val = 0
@@ -159,9 +159,9 @@ def _flip_value_bits(val, bit_width, alpha, beta):
         bit = (val >> shift) & 1
 
         if bit == 1:
-            new_bit = 0 if random() < alpha else 1
+            new_bit = 0 if random() < beta else 1
         else:
-            new_bit = 1 if random() < beta else 0
+            new_bit = 1 if random() < alpha else 0
 
         new_val |= (new_bit << shift)
 
@@ -177,14 +177,14 @@ def generate_bit_channel_hint_for_list(entries, alpha, beta, bit_width=8):
 
     Each entry in the list is first transformed into its byte value (an integer in
     [0, 2**bit_width - 1]) and the leakage is then produced on those bits with alpha and beta,
-    exactly like generate_bit_channel_hint does per matrix entry: a '1' bit flips to '0' with
-    probability alpha, a '0' bit flips to '1' with probability beta.
+    exactly like generate_bit_channel_hint does per matrix entry: a '0' bit flips to '1' with
+    probability alpha, a '1' bit flips to '0' with probability beta.
 
     :param entries: list of values to leak - either the permutation's indices or the
                     monomial's diagonal coefficients (field elements, or anything int() can
                     be applied to)
-    :param alpha: probability of a '1' bit flipping to '0'
-    :param beta: probability of a '0' bit flipping to '1'
+    :param alpha: probability of a '0' bit flipping to '1'
+    :param beta: probability of a '1' bit flipping to '0'
     :param bit_width: number of bits used to store each entry as a "byte". Defaults to 8
                       (a real byte), independent of the field size q - i.e. each entry is
                       modeled as leaking from an 8-bit register/memory cell, the same way a
@@ -318,8 +318,8 @@ def generate_noisy_LCE_instance_CBA_bit_flip_version(n, k, q, alpha, beta, is_mo
     :param n: length of the code (number of columns)
     :param k: dimension of the code (number of rows)
     :param q: size of the finite field
-    :param alpha: Probability of 0 flipping to a random element in the field, different from 0
-    :param beta: Probability of a random element flipping to 0
+    :param alpha: Probability of a '0' bit flipping to '1'
+    :param beta: Probability of a '1' bit flipping to '0'
     :return: A tuple (Q, hint) where Q is the original generator matrix and hint is the noisy hint matrix
     """
     # Generate a random generator matrix G1
@@ -362,8 +362,8 @@ def generate_noisy_LCE_instance_CBA_bit_flip_lists_version(n, k, q, alpha, beta,
     :param n: length of the code (number of columns)
     :param k: dimension of the code (number of rows)
     :param q: size of the finite field
-    :param alpha: Probability of a '1' bit flipping to '0'
-    :param beta: Probability of a '0' bit flipping to '1'
+    :param alpha: Probability of a '0' bit flipping to '1'
+    :param beta: Probability of a '1' bit flipping to '0'
     :param is_monomial: if True the secret is a random monomial (LEP); if False it is a
                         random permutation (PEP)
     :param permutation_bit_width: (Optional) exact number of bits used to leak each
@@ -536,8 +536,8 @@ if __name__ == "__main__":
     n = 7  # length of the code
     k = 3   # dimension of the code
     q = 127   # size of the finite field
-    alpha = 0.01  # probability of flipping 0 to a random element
-    beta = 0.1   # probability of flipping a random element to 0
+    alpha = 0.01  # Pr[0 -> 1] per bit (bit channel); Pr[0 -> random nonzero] in the field-level version
+    beta = 0.1   # Pr[1 -> 0] per bit (bit channel); Pr[nonzero -> 0] in the field-level version
 
     # # Generate a noisy PEP instance
     # G1, G2, P, P_noisy = generate_noisy_LCE_instance_CBA(n, k, q, alpha, beta, is_monomial=False)

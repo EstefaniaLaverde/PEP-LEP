@@ -177,6 +177,31 @@ def active_row_error_probabilities(posterior_table, pi, active_rows, floor=1e-12
     return p_err
 
 
+def active_row_error_probabilities_vector(p_perm, p_scale, pi_hat, d_hat, active_rows):
+    """
+    Two-vector counterpart of active_row_error_probabilities, for the
+    reconstruction of Algorithm 5 (monomial_approximation_vector). In the
+    two-vector model the destination and the scalar of row i are leaked
+    independently, so, ignoring the competition between rows for the same
+    column (the same approximation as the matrix version),
+
+        Pr[Q_hat_i != Q_i | L] ~= 1 - p_i^perm(pi_hat(i)) * p_i^scale(d_hat_i).
+
+    :param p_perm: list of n dicts {j: Pr[pi(i) = j | L]} (compute_vector_posteriors_list_based)
+    :param p_scale: list of n dicts {a: Pr[d_i = a | L]}
+    :param pi_hat: list, pi_hat[i] = column assigned to row i
+    :param d_hat: list, d_hat[i] = scalar assigned to row i
+    :param active_rows: the active support A = Supp(v)
+    :return: a dict {i: p_i for i in active_rows}
+    """
+    p_err = {}
+    for i in active_rows:
+        p_dest = float(p_perm[i].get(pi_hat[i], 0.0))
+        p_val = float(p_scale[i].get(d_hat[i], 0.0))
+        p_err[i] = min(max(1.0 - p_dest * p_val, 0.0), 1.0)
+    return p_err
+
+
 # ---------------------------------------------------------------------------
 # Part 2: PosteriorRepairRadius (the Poisson-binomial DP, verbatim from the
 #   ChatGPT conversation)

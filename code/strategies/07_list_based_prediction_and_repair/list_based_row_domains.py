@@ -107,8 +107,8 @@ def compute_channel_posteriors_list_based(noisy_permutation, noisy_values, n, q,
         reduction modulo q
     :param n: degree of the monomial (and length of both lists)
     :param q: size of the finite field
-    :param alpha: probability that a 1 bit flips to 0
-    :param beta: probability that a 0 bit flips to 1
+    :param alpha: probability that a 0 bit flips to 1
+    :param beta: probability that a 1 bit flips to 0
     :param is_permutation: whether the secret is a PEP permutation (values
         fixed to 1) rather than an LEP monomial - matches
         compute_posterior_table_list_based's own parameter

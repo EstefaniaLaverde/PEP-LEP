@@ -55,8 +55,8 @@ COMPLETED_MANIFEST = os.path.join(RUNS_DIR, 'completed_combos.json')
 LESS_N, LESS_K, LESS_Q = 252, 126, 127
 
 # Full alpha x beta grid 
-ALPHAS = [0.005, 0.01, 0.015, 0.02]
-BETAS = [0.05, 0.1, 0.15, 0.2]
+ALPHAS = [0.005, 0.01, 0.015, 0.02]   # Pr[bit 0 -> 1]
+BETAS = [0.05, 0.1, 0.15, 0.2]        # Pr[bit 1 -> 0]
 ALPHA_BETA_COMBOS = [(a, b) for a in ALPHAS for b in BETAS]
 
 # posterior_repair_radius's target failure probability

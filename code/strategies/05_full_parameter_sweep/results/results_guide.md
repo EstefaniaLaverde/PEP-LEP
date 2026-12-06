@@ -11,8 +11,10 @@ combination.
 | `n` | Code length (number of columns of the generator matrices). |
 | `k` | Code dimension (number of rows of the generator matrices). |
 | `q` | Field size, `GF(q)`. Assumed prime (see the bitwise-channel caveat). |
-| `alpha` | Bitwise channel parameter: `Pr[bit 1 -> 0]`. |
-| `beta` | Bitwise channel parameter: `Pr[bit 0 -> 1]`. |
+| `alpha` | Bitwise channel parameter: `Pr[bit 0 -> 1]` (see the note below). |
+| `beta` | Bitwise channel parameter: `Pr[bit 1 -> 0]` (see the note below). |
+
+**Note on the convention (2026-10-11).** The code now uses the convention of the paper, `alpha = Pr[bit 0 -> 1]` and `beta = Pr[bit 1 -> 0]`. The CSV files in this folder were produced before this change, with the opposite convention (`alpha = Pr[bit 1 -> 0]`, `beta = Pr[bit 0 -> 1]`): when reading them, exchange the names of the two columns.
 | `rmax` | Meaning depends on `repair_algorithm`. For `'structured_sd_repair'`: the maximum repair dimension explored — the cap on how many active rows of `Q_hat` it's willing to hypothesize as wrong and try to correct in one repair attempt. For `'induced_sd_repair'` and `'posterior_aware_prange_repair'`: not used directly — instead it sets the decoding radius `tau = 2 * rmax` (Corollary 1). |
 | `weight_factor` | Multiplier applied to the Gilbert-Varshamov bound to get the enumerator's target weight: `target_weight = round(gv_bound * weight_factor)`. |
 | `budgets` | Candidate-list size per active row. For `'structured_sd_repair'`: passed to `build_active_row_lists` (how many replacement-row hypotheses are kept per row). For `'posterior_aware_prange_repair'`: reused as `K_B`, the per-row coordinate budget for the marginal error region. Unused by `'induced_sd_repair'`. |

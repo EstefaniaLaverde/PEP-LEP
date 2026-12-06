@@ -102,8 +102,8 @@ def generate_noisy_LCE_instance_from_G1_list_based(G1, q, alpha, beta, is_monomi
 
     :param G1: a k x n generator matrix of C, over GF(q)
     :param q: field size
-    :param alpha: Pr[bit 1 -> 0] in the bitwise leakage channel
-    :param beta: Pr[bit 0 -> 1] in the bitwise leakage channel
+    :param alpha: Pr[bit 0 -> 1] in the bitwise leakage channel
+    :param beta: Pr[bit 1 -> 0] in the bitwise leakage channel
     :param is_monomial: True for LEP (random monomial secret), False for PEP (random
         permutation secret)
     :param permutation_bit_width: (Optional) bits used to leak each permutation index,

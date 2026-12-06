@@ -55,6 +55,7 @@ runs this module itself against the existing pipeline and needs a real
 `sage` run to confirm before relying on it.
 """
 import heapq
+import time
 from collections import namedtuple
 
 from sage.all import vector
@@ -334,7 +335,7 @@ class RowEnumerationIterator:
     with `sage`; see this module's own docstring.
     """
 
-    def __init__(self, active_order, domains, s, r, v_max=None):
+    def __init__(self, active_order, domains, s, r, v_max=None, time_limit_s=None):
         """
         Builds the root state (1, r, empty-set, s, empty-dict, 0),
         evaluates CompletionBound on it, and inserts it into an initially
@@ -354,10 +355,14 @@ class RowEnumerationIterator:
         :param r: the departure radius, 0 <= r <= t = len(active_order)
         :param v_max: an optional cap on the number of pops across the
             iterator's whole lifetime; None means unlimited
+        :param time_limit_s: optional wall-clock limit (seconds) for each
+            next_candidate call; when exceeded the call returns 'Timeout'
+            (added for the Chapter 5 experiments, same limit as Prange)
         """
         self.active_order = list(active_order)
         self.domains = domains
         self.v_max = v_max
+        self.time_limit_s = time_limit_s
         self.visited = 0
         self._serial = 0
         self._heap = []
@@ -372,7 +377,7 @@ class RowEnumerationIterator:
         else:
             _vprint("  [bestfirst] root has no completion -> Omega is empty")
 
-    def next_candidate(self, build_word=None, trace=None):
+    def next_candidate(self, build_word=None, trace=None, progress_every=None):
         """
         Algorithm 4 (NextCandidate). Repeatedly removes the maximum-key
         state from the queue until an accepting leaf (ell = t + 1 and
@@ -390,6 +395,14 @@ class RowEnumerationIterator:
             bound), and 'outcome' in {'expand', 'reject', 'return'}. This
             is the "complete queue trace" of Section 5.5/5.6, kept here for
             debugging and for testing this module against worked examples.
+        :param progress_every: if set, prints one heartbeat line every
+            `progress_every` pops - elapsed wall-clock time since this call
+            started, pops/second, the popped state's UB/g/depth, and the
+            remaining queue size - regardless of the VERBOSE switch _vprint
+            is gated on. Meant for watching a single long-running search
+            tree call from the outside (e.g. a stuck/slow instance), not for
+            the full verbose trace, which is far too voluminous for that.
+            None (the default) prints nothing and changes no other behavior.
         :return: (choice, w, g) for the next-best assignment in Omega, in
             nonincreasing g order across successive calls; the string
             'Exhausted' once Omega has been fully emitted; or the string
@@ -397,7 +410,10 @@ class RowEnumerationIterator:
             to resume from exactly this point)
         """
         t = len(self.active_order)
+        _progress_t0 = time.time()
         while self._heap:
+            if self.time_limit_s is not None and time.time() - _progress_t0 > self.time_limit_s:
+                return 'Timeout'
             if self.v_max is not None and self.visited >= self.v_max:
                 _vprint(f"  [bestfirst] LIMIT: v_max={self.v_max} pops spent "
                         f"({len(self._heap)} states still queued)")
@@ -406,6 +422,13 @@ class RowEnumerationIterator:
             neg_u, _serial, state = heapq.heappop(self._heap)
             self.visited += 1
             ub = -neg_u
+            if progress_every and self.visited % progress_every == 0:
+                _elapsed = time.time() - _progress_t0
+                _rate = self.visited / _elapsed if _elapsed > 0 else float('inf')
+                print(f"  [bestfirst progress] pop #{self.visited} "
+                      f"(elapsed={_elapsed:.1f}s, {_rate:.0f} pops/s): "
+                      f"UB={float(ub):.3f} g={float(state.g):.3f} "
+                      f"depth={state.ell}/{t + 1} b={state.b} queue={len(self._heap)}")
             _vprint(f"  [bestfirst] pop #{self.visited}: UB={float(ub):.3f} g={float(state.g):.3f} "
                     f"ell={state.ell}/{t + 1} b={state.b} used={sorted(state.used)} "
                     f"choice={_fmt_choice(state.choice)} rho={state.rho} "
@@ -547,7 +570,7 @@ def depth_first_repair(active_order, domains, s, r, build_word=None, keep_first=
     return result, w
 
 
-def structured_sd_repair_bestfirst(w_tilde, v, H_prime, Q_hat, posterior_table, F, r, L, v_max=None):
+def structured_sd_repair_bestfirst(w_tilde, v, H_prime, Q_hat, posterior_table, F, r, L, v_max=None, progress_every=None):
     """
     Best-first analogue of structured_sd_repair: repairs a predicted word
     by best-first search over active-row hypotheses (Algorithms 2-4)
@@ -580,6 +603,8 @@ def structured_sd_repair_bestfirst(w_tilde, v, H_prime, Q_hat, posterior_table, 
         unlimited. If the cap is hit before any accepting leaf is found,
         this returns None just like exhaustion - use iter_ranked_repairs
         directly if the Limit/Exhausted distinction matters to the caller
+    :param progress_every: forwarded to RowEnumerationIterator.next_candidate -
+        see that method's docstring; None (the default) prints nothing
     :return: the repaired word w in C', or None if no accepting assignment
         was found (Omega is empty, or v_max was reached first)
     """
@@ -598,7 +623,8 @@ def structured_sd_repair_bestfirst(w_tilde, v, H_prime, Q_hat, posterior_table, 
     active_order = sorted(A)
 
     it = RowEnumerationIterator(active_order, domains, s, r, v_max=v_max)
-    result = it.next_candidate(build_word=lambda choice: build_word_from_choice(v, choice, n, F))
+    result = it.next_candidate(build_word=lambda choice: build_word_from_choice(v, choice, n, F),
+                                progress_every=progress_every)
     if result in ('Exhausted', 'Limit'):
         _vprint(f"  [bestfirst] no repair ({result}) after {it.visited} pops")
         return None

@@ -508,8 +508,8 @@ def run_single_experiment(n, k, q, alpha, beta, rmax, weight_factor, budgets,
     combination, with a deterministic and reproducible seed.
 
     :param n, k, q: code and field parameters
-    :param alpha: Pr[bit 1 -> 0] in the bitwise channel
-    :param beta: Pr[bit 0 -> 1] in the bitwise channel
+    :param alpha: Pr[bit 0 -> 1] in the bitwise channel
+    :param beta: Pr[bit 1 -> 0] in the bitwise channel
     :param rmax: maximum repair dimension explored by structured_sd_repair;
         for induced_sd_repair / posterior_aware_prange_repair this is instead
         used to derive the decoding radius tau = 2 * rmax (Corollary 1)

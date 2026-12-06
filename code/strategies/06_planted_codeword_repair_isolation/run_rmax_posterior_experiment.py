@@ -130,8 +130,8 @@ def generate_noisy_LCE_instance_from_G1(G1, q, alpha, beta, is_monomial=True):
 
     :param G1: a k x n generator matrix of C, over GF(q)
     :param q: field size
-    :param alpha: Pr[bit 1 -> 0]
-    :param beta: Pr[bit 0 -> 1]
+    :param alpha: Pr[bit 0 -> 1]
+    :param beta: Pr[bit 1 -> 0]
     :param is_monomial: True for LEP (random monomial secret)
     :return: a tuple (G2, Q, Q_noisy) - Q_noisy is a RAW (unreduced)
         nested list of ints, not a GF(q) matrix
@@ -236,7 +236,7 @@ def run_one_instance(n, k, q, alpha, beta, weight_factor, seed):
 
 N_K_PAIRS = [(32, 16), (64, 32), (128, 64)]
 Q_VALUES = [7, 29, 127]
-ALPHA_BETA_PAIRS = [(0.01, 0.03), (0.01, 0.05), (0.02, 0.08)]
+ALPHA_BETA_PAIRS = [(0.01, 0.03), (0.01, 0.05), (0.02, 0.08)]  # (Pr[0 -> 1], Pr[1 -> 0])
 WEIGHT_FACTORS = [1.1]
 SEEDS_PER_COMBO = 5
 BASE_SEED = 20260831  # offset so seeds don't collide across combos

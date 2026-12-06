@@ -75,7 +75,7 @@ def main():
 
     # toy parameters
     n, k, q = 7, 3, 7
-    alpha, beta = 0.01, 0.2
+    alpha, beta = 0.01, 0.2  # alpha: Pr[0 -> 1], beta: Pr[1 -> 0]
     F = GF(q)
     r = 2      # departure radius (rmax)
     L = 3      # non-keep options retained per active row

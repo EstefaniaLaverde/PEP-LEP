@@ -10,8 +10,8 @@ kept only for history.
 This module builds directly on top of instances_generator.py: it consumes
 the noisy hint Q_noisy produced by
 generate_noisy_LCE_instance_CBA_bit_flip_version (where alpha is the
-probability that a 1-bit flips to 0 and beta is the probability that a
-0-bit flips to 1, applied to the binary representation of every entry) and
+probability that a 0-bit flips to 1 and beta is the probability that a
+1-bit flips to 0, applied to the binary representation of every entry) and
 turns it into (a) an entrywise posterior table, (b) a monomial approximation
 Q_hat of the secret Q, and (c) prediction-and-repair procedures that use
 Q_hat to recover equivalent codeword pairs (v, w) with v in C, w in C'.
@@ -134,19 +134,19 @@ def _bits_msb_first(x, r):
 def _bit_transition_prob(bx, by, alpha, beta):
     """
     Computes the probability that a single true bit bx is observed as by,
-    under the asymmetric channel used by generate_bit_channel_hint: a 1-bit
-    flips to 0 with probability alpha, and a 0-bit flips to 1 with
+    under the asymmetric channel used by generate_bit_channel_hint: a 0-bit
+    flips to 1 with probability alpha, and a 1-bit flips to 0 with
     probability beta.
 
     :param bx: the true bit (0 or 1)
     :param by: the observed bit (0 or 1)
-    :param alpha: probability that a 1 bit flips to 0
-    :param beta: probability that a 0 bit flips to 1
+    :param alpha: probability that a 0 bit flips to 1
+    :param beta: probability that a 1 bit flips to 0
     :return: Pr[by | bx]
     """
     if bx == 1:
-        return alpha if by == 0 else (1 - alpha)
-    return beta if by == 1 else (1 - beta)
+        return beta if by == 0 else (1 - beta)
+    return alpha if by == 1 else (1 - alpha)
 
 
 def build_bit_channel_matrix(q, alpha, beta):
@@ -158,8 +158,8 @@ def build_bit_channel_matrix(q, alpha, beta):
     only needs to be built once per instance and reused for every entry.
 
     :param q: size of the (prime) finite field
-    :param alpha: probability that a 1 bit flips to 0
-    :param beta: probability that a 0 bit flips to 1
+    :param alpha: probability that a 0 bit flips to 1
+    :param beta: probability that a 1 bit flips to 0
     :return: a q x q list of lists, channel[x][h] = Pr[h | x]
     """
     # compute the number of bits needed to represent q-1
@@ -224,8 +224,8 @@ def build_bit_channel_matrix_exact(q, alpha, beta):
     :param q: size of the candidate universe (q for field elements/columns,
         or any other modulus used as a candidate-set size - the function is
         generic in this argument, exactly like build_bit_channel_matrix)
-    :param alpha: probability that a 1 bit flips to 0
-    :param beta: probability that a 0 bit flips to 1
+    :param alpha: probability that a 0 bit flips to 1
+    :param beta: probability that a 1 bit flips to 0
     :return: a q x l list of lists, channel[x][y] = Pr[observe raw y | x],
         for x in [0, q) and y in [0, l), l = 2**bits_needed
     """
@@ -290,8 +290,8 @@ def compute_posterior_table(hint, alpha, beta, is_permutation=False):
 
     :param hint: the noisy hint matrix, over GF(q) (output of
         generate_noisy_LCE_instance_CBA_bit_flip_version)
-    :param alpha: probability that a 1 bit flips to 0
-    :param beta: probability that a 0 bit flips to 1
+    :param alpha: probability that a 0 bit flips to 1
+    :param beta: probability that a 1 bit flips to 0
     :param is_permutation: whether hint encodes a PEP secret (values in {0,1})
     :return: an n x n list of dicts, table[i][j] = {a: p_ij(a) for a in Fq}
     """
@@ -364,8 +364,8 @@ def compute_posterior_table_exact(raw_hint, n, q, alpha, beta, is_permutation=Fa
         Sage GF(q) matrix (see generate_bit_channel_hint)
     :param n: degree of the monomial (size of the hint)
     :param q: size of the finite field
-    :param alpha: probability that a 1 bit flips to 0
-    :param beta: probability that a 0 bit flips to 1
+    :param alpha: probability that a 0 bit flips to 1
+    :param beta: probability that a 1 bit flips to 0
     :param is_permutation: whether hint encodes a PEP secret (values in {0,1})
     :return: an n x n list of dicts, table[i][j] = {a: p_ij(a) for a in Fq},
         in exactly the format compute_posterior_table produces
@@ -443,8 +443,8 @@ def compute_posterior_table_list_based(noisy_permutation, noisy_values, n, q, al
         q, for the same reason
     :param n: degree of the monomial (and length of both lists)
     :param q: size of the finite field
-    :param alpha: probability that a 1 bit flips to 0
-    :param beta: probability that a 0 bit flips to 1
+    :param alpha: probability that a 0 bit flips to 1
+    :param beta: probability that a 1 bit flips to 0
     :param is_permutation: whether the secret is a PEP permutation (values fixed to 1) rather
         than an LEP monomial
     :return: an n x n list of dicts, table[i][j] = {a: p_ij(a) for a in Fq}, in exactly the
@@ -706,8 +706,8 @@ def compute_vector_posteriors_list_based(noisy_permutation, noisy_values, n, q, 
         [0, 2**ceil(log2(q)) - 1] - used directly, with NO reduction modulo q
     :param n: degree of the monomial (and length of both lists)
     :param q: size of the finite field
-    :param alpha: probability that a 1 bit flips to 0
-    :param beta: probability that a 0 bit flips to 1
+    :param alpha: probability that a 0 bit flips to 1
+    :param beta: probability that a 1 bit flips to 0
     :param is_permutation: whether the secret is a PEP permutation (values fixed to 1)
         rather than an LEP monomial
     :return: a tuple (p_perm, p_scale):
@@ -882,7 +882,47 @@ def active_error_set(v, Q_true, Q_hat):
 # Section 5.2: induced syndrome decoding  (Algorithm 6: InducedSDRepair)
 # ---------------------------------------------------------------------------
 
-def prange_isd(H, s, tau, max_trials, F):
+def solve_with_kernel_fallback(H_J, s, F, max_kernel_dim=1):
+    """
+    Safety net for a Prange trial whose square submatrix H_J is singular.
+
+    If H_J is invertible, returns its unique solution. If it is singular but
+    the system H_J e_J = s is consistent, the solutions form the affine space
+    e_0 + ker(H_J); when dim ker(H_J) <= max_kernel_dim, all q^dim of them are
+    enumerated and one of minimum Hamming weight is returned. Returns None if
+    the system is inconsistent or the kernel is too large.
+
+    Why this matters: with the minimum-overlap sampler, B contains the
+    predicted columns of every active row, so when the prediction errors only
+    affect scalars, B = Supp(vQ) and J contains the support of the codeword
+    vQ of C'. Then H'_J is singular in every trial (its columns on Supp(vQ)
+    are dependent) and the solutions are e* + lambda (vQ)_J; the minimum-weight
+    one is the true prediction error e*.
+
+    :return: a tuple (e_J, kernel_dim) or (None, kernel_dim)
+    """
+    try:
+        e0 = H_J.solve_right(s)
+    except ValueError:
+        return None, None
+    K = H_J.right_kernel()
+    d = K.dimension()
+    if d == 0:
+        return e0, 0
+    if d > max_kernel_dim:
+        return None, d
+    basis = K.basis()
+    best, best_w = e0, e0.hamming_weight()
+    for coeffs in itertools.product(list(F), repeat=d):
+        cand = e0 + sum((c * b for c, b in zip(coeffs, basis)), 0 * e0)
+        cw = cand.hamming_weight()
+        if cw < best_w:
+            best, best_w = cand, cw
+    return best, d
+
+
+def prange_isd(H, s, tau, max_trials, F, progress_every=None, label='naive_prange',
+               stats=None, time_limit_s=None, accept=None, kernel_fallback=False):
     """
     A generic Prange information-set-decoding routine, used as the plain
     SDDecode black box inside InducedSDRepair. Repeatedly samples an
@@ -897,12 +937,58 @@ def prange_isd(H, s, tau, max_trials, F):
     :param tau: the maximum tolerated Hamming weight of the error
     :param max_trials: the maximum number of information sets to try
     :param F: the base field GF(q)
+    :param progress_every: if set, prints one heartbeat line every
+        `progress_every` trials - elapsed wall-clock time, trials/second,
+        and the best (lowest) error weight seen among rank-invertible
+        trials so far, against the target tau. None (the default) prints
+        nothing.
+    :param label: tag used in the heartbeat line (lets a caller like
+        induced_sd_repair identify which algorithm is printing)
+    :param stats: optional dict, filled on return with 'trials' (information
+        sets sampled, i.e. Gaussian eliminations attempted), 'rank_deficient'
+        (trials whose H_J was singular), 'best_weight', 'elapsed_s' and
+        'stopped' in {'success', 'max_trials', 'time_limit'} (added for the
+        Chapter 5 experiments; None keeps the old behavior)
+    :param time_limit_s: optional wall-clock limit in seconds; the decoder
+        stops (returning None) once it is exceeded
+    :param accept: optional predicate e -> bool applied to every error of
+        weight <= tau; when it returns False the decoder keeps sampling
+        (counted in stats['rejected']) instead of returning. Used by
+        induced_sd_repair to apply the weight-preservation test inside the
+        loop, exactly like posterior_aware_prange_repair does
+    :param kernel_fallback: if True, a singular H_J is not skipped: the
+        minimum-weight solution of the consistent system is used instead
+        (solve_with_kernel_fallback); counted in stats['kernel_solves']
     :return: an error vector e of weight <= tau with H*e^T = s, or None on failure
     """
     n = H.ncols()
     r = H.nrows()
 
-    for _ in range(max_trials):
+    _progress_t0 = time.time()
+    _best_weight = None
+    _rank_deficient = 0
+    _trials = 0
+    _rejected = 0
+    _kernel_solves = 0
+
+    def _finish(result, stopped):
+        if stats is not None:
+            stats.update({'trials': _trials, 'rank_deficient': _rank_deficient, 'rejected': _rejected,
+                          'kernel_solves': _kernel_solves, 'best_weight': _best_weight, 'stopped': stopped,
+                          'elapsed_s': time.time() - _progress_t0})
+        return result
+
+    for _trial in range(max_trials):
+        if time_limit_s is not None and time.time() - _progress_t0 > time_limit_s:
+            return _finish(None, 'time_limit')
+        _trials += 1
+        if progress_every and (_trial + 1) % progress_every == 0:
+            _elapsed = time.time() - _progress_t0
+            _rate = (_trial + 1) / _elapsed if _elapsed > 0 else float('inf')
+            print(f"  [{label} progress] trial #{_trial + 1}/{max_trials} "
+                  f"(elapsed={_elapsed:.1f}s, {_rate:.0f} trials/s): "
+                  f"best error weight so far={_best_weight} (target tau={tau})")
+
         # Sample a candidate set J of r columns to solve on.
         J = list(range(n))
         # Fisher-Yates-style partial shuffle to pick r columns uniformly.
@@ -913,21 +999,34 @@ def prange_isd(H, s, tau, max_trials, F):
 
         H_J = H.matrix_from_columns(J)
         if H_J.rank() < r:
-            continue
-
-        e_J = H_J.solve_right(s)
+            _rank_deficient += 1
+            if not kernel_fallback:
+                continue
+            e_J, _kdim = solve_with_kernel_fallback(H_J, s, F)
+            if e_J is None:
+                continue
+            _kernel_solves += 1
+        else:
+            e_J = H_J.solve_right(s)
 
         e = vector(F, n)
         for pos, col in enumerate(J):
             e[col] = e_J[pos]
 
+        _w = e.hamming_weight()
+        if _best_weight is None or _w < _best_weight:
+            _best_weight = _w
+
         if e.hamming_weight() <= tau:
-            return e
+            if accept is None or accept(e):
+                return _finish(e, 'success')
+            _rejected += 1
 
-    return None
+    return _finish(None, 'max_trials')
 
 
-def induced_sd_repair(w_tilde, v, H_prime, tau, max_trials=2000, decoder=None):
+def induced_sd_repair(w_tilde, v, H_prime, tau, max_trials=2000, decoder=None, progress_every=None,
+                      stats=None, time_limit_s=None, kernel_fallback=False):
     """
     Algorithm 6 (InducedSDRepair). Attempts to repair a predicted word
     w_tilde into a codeword of C' by solving the induced syndrome decoding
@@ -950,6 +1049,10 @@ def induced_sd_repair(w_tilde, v, H_prime, tau, max_trials=2000, decoder=None):
     :param max_trials: the trial budget passed to the underlying decoder
     :param decoder: an optional SDDecode callable H, s, tau, max_trials, F -> e;
         defaults to prange_isd
+    :param progress_every: forwarded to prange_isd (ignored by a custom
+        decoder that doesn't accept it) - see that function's docstring
+    :param stats: optional dict forwarded to prange_isd (trial counts, see there)
+    :param time_limit_s: optional wall-clock limit forwarded to prange_isd
     :return: the repaired word w in C', or None on Failure
     """
     F = H_prime.base_ring()
@@ -962,7 +1065,15 @@ def induced_sd_repair(w_tilde, v, H_prime, tau, max_trials=2000, decoder=None):
     if decoder is None:
         decoder = prange_isd
 
-    e = decoder(H_prime, s, tau, max_trials, F)
+    if decoder is prange_isd:
+        # The weight-preservation test is applied inside the decoder loop, so
+        # that a syndrome-only coincidence does not end the search (same
+        # behavior as posterior_aware_prange_repair, for a fair comparison).
+        e = decoder(H_prime, s, tau, max_trials, F, progress_every=progress_every, label='naive_prange',
+                    stats=stats, time_limit_s=time_limit_s, kernel_fallback=kernel_fallback,
+                    accept=lambda e_: (w_tilde - e_).hamming_weight() == target_weight)
+    else:
+        e = decoder(H_prime, s, tau, max_trials, F)
     if e is None:
         return None
 
@@ -1259,6 +1370,107 @@ def minimum_overlap_sampler(n, k, B):
     return I_B + I_G
 
 
+def prediction_error_statistics(w_tilde, w_true, B):
+    """
+    Chapter 5 measurement helper (Section 4.4.5.6 notation). Uses the true
+    image w_true = v Q, so it is only available in controlled experiments.
+
+    :param w_tilde: the predicted word v * Q_hat
+    :param w_true: the true image v * Q
+    :param B: the error region returned by the selector (any iterable of columns)
+    :return: dict with 'eps' = wt(e*), 'nu' = |B|, 'u' = |B cap Supp(e*)|,
+        where e* = w_tilde - w_true
+    """
+    e_star = w_tilde - w_true
+    supp = {j for j in range(len(e_star)) if e_star[j] != 0}
+    B = set(B)
+    return {'eps': len(supp), 'nu': len(B), 'u': len(supp & B)}
+
+
+def log2_binomial(a, b):
+    """log2 C(a, b) via lgamma; -inf when the coefficient is zero."""
+    import math
+    if b < 0 or a < 0 or b > a:
+        return float('-inf')
+    return (math.lgamma(a + 1) - math.lgamma(b + 1) - math.lgamma(a - b + 1)) / math.log(2)
+
+
+def log2_p_avoid_min_overlap(n, k, nu, u, eps):
+    """
+    Proposition 4.8: log2 of the probability that the minimum-overlap
+    sampler returns an information set disjoint from the error support.
+    nu = u = 0 gives the classical (naive) Prange value C(n-eps, k)/C(n, k).
+
+    :return: log2 P_avoid^min(nu, u, eps) (-inf when it is zero)
+    """
+    h_min = max(0, k + nu - n)
+    return (log2_binomial(nu - u, h_min) - log2_binomial(nu, h_min)
+            + log2_binomial(n - nu - eps + u, k - h_min) - log2_binomial(n - nu, k - h_min))
+
+
+def log2_p_avoid_weighted(n, k, nu, u, eps, eta):
+    """
+    Proposition 4.9: log2 of the probability that the weighted sampler
+    (penalty eta on the coordinates of B) returns an information set
+    disjoint from the error support. eta = 1 gives the naive Prange value.
+
+    :return: log2 P_avoid^w(nu, u, eps; eta) (-inf when it is zero)
+    """
+    import math
+    num = [log2_binomial(nu - u, h) + log2_binomial(n - nu - eps + u, k - h) + h * math.log2(eta)
+           for h in range(0, k + 1)]
+    den = [log2_binomial(nu, h) + log2_binomial(n - nu, k - h) + h * math.log2(eta) for h in range(0, k + 1)]
+
+    def _lse(vals):
+        vals = [x for x in vals if x != float('-inf')]
+        if not vals:
+            return float('-inf')
+        m = max(vals)
+        return m + math.log2(sum(2 ** (x - m) for x in vals))
+
+    return _lse(num) - _lse(den)
+
+
+def log2_p_invertible(q, m):
+    """log2 prod_{l=1}^{m} (1 - q^{-l}): heuristic invertibility of an m x m matrix over F_q."""
+    import math
+    return sum(math.log2(1.0 - float(q) ** (-l)) for l in range(1, m + 1))
+
+
+def weighted_sampler(n, k, B, eta):
+    """
+    Weighted information-set sampler (Section 4.4.5.3, Proposition 4.9):
+    draws a k-subset I with probability proportional to eta^{|I cap B|}.
+    Exact sampling in two steps: first h = |I cap B| from
+        Pr[h] proportional to C(nu, h) C(n - nu, k - h) eta^h,
+    then a uniform h-subset of B and a uniform (k - h)-subset of [n] minus B.
+    eta = 1 is uniform (naive) Prange; eta -> 0 tends to the minimum-overlap sampler.
+
+    :param n: the code length
+    :param k: the information-set size
+    :param B: the error-region estimate (set of columns)
+    :param eta: the penalty, 0 < eta <= 1
+    :return: an information set I, as a list of k distinct indices
+    """
+    import math
+    from sage.misc.prandom import random as _sage_random   # (the module-level name `random` is shadowed below)
+    B_list = list(B)
+    G = [j for j in range(n) if j not in B]
+    nu, g = len(B_list), len(G)
+    hs = list(range(max(0, k - g), min(nu, k) + 1))
+    logw = [log2_binomial(nu, h) + log2_binomial(g, k - h) + h * math.log2(eta) for h in hs]
+    m = max(logw)
+    weights = [2 ** (x - m) for x in logw]
+    r = _sage_random() * sum(weights)
+    h = hs[-1]
+    for hh, wt in zip(hs, weights):
+        r -= wt
+        if r <= 0:
+            h = hh
+            break
+    return pyrandom_sample(B_list, h) + pyrandom_sample(G, k - h)
+
+
 def pyrandom_sample(population, size):
     """
     Small helper wrapping a uniform-without-replacement sample, used by
@@ -1278,7 +1490,9 @@ def pyrandom_sample(population, size):
 
 
 def posterior_aware_prange_repair(w_tilde, v, H_prime, Q_hat, S, k, tau,
-                                   K_B=2, max_trials=2000):
+                                   K_B=1, max_trials=2000, progress_every=None,
+                                   B=None, stats=None, time_limit_s=None, kernel_fallback=False,
+                                   sampler='min_overlap', eta=0.1):
     """
     Algorithm 12 (PosteriorAwarePrangeRepair). A lighter repair strategy
     than structured_sd_repair: posterior information is used only to bias
@@ -1294,42 +1508,114 @@ def posterior_aware_prange_repair(w_tilde, v, H_prime, Q_hat, S, k, tau,
     :param tau: the target decoding radius
     :param K_B: the per-row coordinate budget for the error-region selector
     :param max_trials: the maximum number of Prange trials
+    :param progress_every: if set, prints one heartbeat line every
+        `progress_every` trials - elapsed wall-clock time, trials/second,
+        the best (lowest) error weight seen among rank-invertible trials
+        so far, and the target tau. None (the default) prints nothing.
+    :param B: optional precomputed error region; when given, K_B is ignored.
+        Lets an experiment measure (nu, u) on exactly the region used here.
+    :param stats: optional dict, filled on return with 'trials',
+        'rank_deficient', 'rejected', 'best_weight', 'nu' (= |B|),
+        'elapsed_s' and 'stopped' in {'success', 'max_trials', 'time_limit',
+        'zero_syndrome'}; also 'kernel_solves' (trials rescued by kernel_fallback)
+    :param time_limit_s: optional wall-clock limit in seconds
+    :param kernel_fallback: if True, a singular H'_J is not skipped but solved
+        with solve_with_kernel_fallback (minimum-weight solution); see that
+        function for why this is needed with the minimum-overlap sampler
+    :param sampler: 'min_overlap' (Algorithm 18, default) or 'weighted'
+        (Proposition 4.9, penalty eta on the coordinates of B). The weighted
+        sampler keeps some randomness when n - |B| is close to k, where the
+        minimum-overlap sampler returns (almost) the same I in every trial and
+        can never succeed if B misses an error coordinate.
+    :param eta: penalty of the weighted sampler, 0 < eta <= 1
     :return: the repaired word w in C', or None on Failure
+
+    Default K_B = 1 (Chapter 5 choice): with the marginal selector,
+    |B| <= |A| (1 + K_B), and B_pred alone already has |A| = wt(v)
+    coordinates, so larger K_B quickly makes |B| exceed n - k and the
+    minimum-overlap sampler can no longer avoid B.
     """
     F = H_prime.base_ring()
     n = H_prime.ncols()
     target_weight = v.hamming_weight()
+    _progress_t0 = time.time()
 
     s = H_prime * w_tilde
     if s.is_zero():
+        if stats is not None:
+            stats.update({'trials': 0, 'rank_deficient': 0, 'rejected': 0, 'best_weight': 0,
+                          'nu': None, 'stopped': 'zero_syndrome', 'elapsed_s': 0.0})
         return w_tilde if w_tilde.hamming_weight() == target_weight else None
 
     A = support(v)
-    B = marginal_error_region(A, Q_hat, S, K_B)
+    if B is None:
+        B = marginal_error_region(A, Q_hat, S, K_B)
+    B = set(B)
+    if VERBOSE or progress_every:
+        print(f"  [guided_prange] error region |B|={len(B)} / n={n} "
+              f"({100 * len(B) / n:.1f}%, K_B={K_B}, |active rows|={len(A)}, n-k={n - k})")
 
-    for _ in range(max_trials):
-        I = minimum_overlap_sampler(n, k, B)
+    _best_weight = None
+    _rank_deficient = 0
+    _rejected = 0
+    _trials = 0
+    _kernel_solves = 0
+
+    def _finish(result, stopped):
+        if stats is not None:
+            stats.update({'trials': _trials, 'rank_deficient': _rank_deficient, 'rejected': _rejected,
+                          'kernel_solves': _kernel_solves, 'best_weight': _best_weight, 'nu': len(B),
+                          'stopped': stopped,
+                          'elapsed_s': time.time() - _progress_t0})
+        return result
+
+    for _trial in range(max_trials):
+        if time_limit_s is not None and time.time() - _progress_t0 > time_limit_s:
+            return _finish(None, 'time_limit')
+        _trials += 1
+        if progress_every and (_trial + 1) % progress_every == 0:
+            _elapsed = time.time() - _progress_t0
+            _rate = (_trial + 1) / _elapsed if _elapsed > 0 else float('inf')
+            print(f"  [guided_prange progress] trial #{_trial + 1}/{max_trials} "
+                  f"(elapsed={_elapsed:.1f}s, {_rate:.0f} trials/s): "
+                  f"best error weight so far={_best_weight} (target tau={tau})")
+
+        if sampler == 'weighted':
+            I = weighted_sampler(n, k, B, eta)
+        else:
+            I = minimum_overlap_sampler(n, k, B)
         J = [j for j in range(n) if j not in I]
 
         H_J = H_prime.matrix_from_columns(J)
         if H_J.rank() < len(J):
-            continue
-
-        e_J = H_J.solve_right(s)
+            _rank_deficient += 1
+            if not kernel_fallback:
+                continue
+            e_J, _kdim = solve_with_kernel_fallback(H_J, s, F)
+            if e_J is None:
+                continue
+            _kernel_solves += 1
+        else:
+            e_J = H_J.solve_right(s)
 
         e = vector(F, n)
         for pos, col in enumerate(J):
             e[col] = e_J[pos]
+
+        _w = e.hamming_weight()
+        if _best_weight is None or _w < _best_weight:
+            _best_weight = _w
 
         if e.hamming_weight() <= tau:
             w_candidate = w_tilde - e
             # Reject syndrome-only coincidences: a genuine equivalent pair
             # must preserve the Hamming weight of v exactly (Section 2.1).
             if w_candidate.hamming_weight() == target_weight:
-                return w_candidate
+                return _finish(w_candidate, 'success')
             # Otherwise, keep trying other information sets.
+            _rejected += 1
 
-    return None
+    return _finish(None, 'max_trials')
 
 
 # ---------------------------------------------------------------------------
@@ -1560,7 +1846,7 @@ if __name__ == "__main__":
 
     # --- Example parameters (mirrors instances_generator.py's __main__) ---
     n, k, q = 7, 3, 7
-    alpha, beta = 0.01, 0.2  # alpha: Pr[1 -> 0], beta: Pr[0 -> 1]
+    alpha, beta = 0.01, 0.2  # alpha: Pr[0 -> 1], beta: Pr[1 -> 0]
     F = GF(q)
 
     # --- Step 1: generate a noisy LEP instance (bitwise leakage channel) ---

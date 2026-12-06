@@ -40,8 +40,8 @@ def generate_noisy_hint(Q, alpha, beta, is_permutation=False):
     Generates a noisy hint for the given matrix Q.
     
     :param Q: The original matrix (generator matrix)
-    :param alpha: Probability of 0 flipping to a random element in the field, different from 0
-    :param beta: Probability of a random element flipping to 0
+    :param alpha: Probability that a zero entry becomes a random nonzero element of the field (0 -> 1 for a permutation matrix)
+    :param beta: Probability that a nonzero entry becomes 0 (1 -> 0 for a permutation matrix)
     :return: A noisy hint matrix
     """
     # Obtain the field and dimensions of Q
@@ -51,24 +51,24 @@ def generate_noisy_hint(Q, alpha, beta, is_permutation=False):
     # Create a copy of Q to modify as the hint
     hint = copy.copy(Q)
     
-    # Flip bits with probability alpha
+    # Each entry is affected according to its TRUE value (Q), never according to a value
+    # that was already modified: alpha acts only on zero entries, beta only on nonzero entries.
     for i in range(n):
         for j in range(m):
-            if random() < alpha:
-                # Flip to a random element in the field, different from the current element
-                if is_permutation:
-                    new_value = F(1) if hint[i, j] == F(0) else F(0)
-                else:
-                    new_value = F.random_element()
-                    while new_value == hint[i, j]:
+            if Q[i, j] == F(0):
+                # 0 -> nonzero with probability alpha (0 -> 1 for a permutation matrix)
+                if random() < alpha:
+                    if is_permutation:
+                        hint[i, j] = F(1)
+                    else:
                         new_value = F.random_element()
-                hint[i, j] = new_value
-    
-    # Add noise with probability beta
-    for i in range(n):
-        for j in range(m):
-            if random() < beta:
-                hint[i, j] = 0  # Flip to 0 with probability beta
+                        while new_value == F(0):
+                            new_value = F.random_element()
+                        hint[i, j] = new_value
+            else:
+                # nonzero -> 0 with probability beta (1 -> 0 for a permutation matrix)
+                if random() < beta:
+                    hint[i, j] = F(0)
     
     return hint
 
@@ -79,8 +79,8 @@ def generate_bit_channel_hint(Q, q, alpha, beta, bit_width=None):
     
     :param Q: The original matrix (Monomial or Permutation)
     :param q: The size of the finite field
-    :param alpha: Probability of a '1' bit flipping to '0'
-    :param beta: Probability of a '0' bit flipping to '1'
+    :param alpha: Probability of a '0' bit flipping to '1'
+    :param beta: Probability of a '1' bit flipping to '0'
     :param bit_width: (Optional) Exact number of bits used for storage. 
                       Defaults to the minimum bits needed for the field size q.
     :return: A nested list of integers representing the noisy matrix
@@ -120,11 +120,11 @@ def generate_bit_channel_hint(Q, q, alpha, beta, bit_width=None):
                 bit = (val >> shift) & 1
                 
                 if bit == 1:
-                    # 1 flips to 0 with probability alpha
-                    new_bit = 0 if random() < alpha else 1
+                    # 1 flips to 0 with probability beta
+                    new_bit = 0 if random() < beta else 1
                 else:
-                    # 0 flips to 1 with probability beta
-                    new_bit = 1 if random() < beta else 0
+                    # 0 flips to 1 with probability alpha
+                    new_bit = 1 if random() < alpha else 0
                 
                 # Reconstruct the integer bit by bit, MSB first
                 new_val |= (new_bit << shift)
@@ -201,8 +201,8 @@ def generate_noisy_LCE_instance_CBA_bit_flip_version(n, k, q, alpha, beta, is_mo
     :param n: length of the code (number of columns)
     :param k: dimension of the code (number of rows)
     :param q: size of the finite field
-    :param alpha: Probability of 0 flipping to a random element in the field, different from 0
-    :param beta: Probability of a random element flipping to 0
+    :param alpha: Probability of a '0' bit flipping to '1'
+    :param beta: Probability of a '1' bit flipping to '0'
     :return: A tuple (Q, hint) where Q is the original generator matrix and hint is the noisy hint matrix
     """
     # Generate a random generator matrix G1
