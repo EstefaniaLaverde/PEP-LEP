@@ -1,0 +1,9 @@
+platform: macOS-26.6.2-arm64-arm-64bit-Mach-O
+machine: arm64
+processor: arm
+python: 3.14.3
+sage: 10.9
+machdep.cpu.brand_string: Apple M4
+hw.memsize: 24 GB
+hw.ncpu: 10
+macOS: 26.6.2

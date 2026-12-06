@@ -1,0 +1,13 @@
+n,representation,rv_le_rmax,runs,success_rate
+16,list_based,0,3,0.0
+16,list_based,1,377,0.5358090185676393
+16,monomial_based,0,4,0.0
+16,monomial_based,1,376,0.6595744680851063
+32,list_based,0,1,0.0
+32,list_based,1,379,0.32189973614775724
+32,monomial_based,0,2,0.0
+32,monomial_based,1,378,0.40476190476190477
+64,list_based,0,1,0.0
+64,list_based,1,189,0.164021164021164
+64,monomial_based,0,4,0.0
+64,monomial_based,1,186,0.23655913978494625

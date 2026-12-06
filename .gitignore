@@ -1,9 +1,19 @@
 # OS junk
 .DS_Store
+Thumbs.db
 
 # Python
 __pycache__/
 *.pyc
+*.pyo
+.venv/
+venv/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Sage
+*.sage.py
+
+# Scratch folders staged for deletion (review, then delete by hand)
+_to_delete/

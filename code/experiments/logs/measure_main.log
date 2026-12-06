@@ -1,0 +1,13 @@
+  table:  /Users/estefanialaverdebecerra/Documents/Personal Files/GitHubPersonal/PEP-LEP/code/experiments/5_1_setup/figures/gv_weight_table.tex
+platform: macOS-26.6.2-arm64-arm-64bit-Mach-O
+machine: arm64
+processor: arm
+python: 3.14.3
+sage: 10.9
+machdep.cpu.brand_string: Apple M4
+hw.memsize: 24 GB
+hw.ncpu: 10
+macOS: 26.6.2
+running 5_2_approximation_quality/run_z_channel_sweep.py on 5 cores (5 shards); logs in experiments/logs/
+running instance_statistics/run_instance_statistics.py on 5 cores (5 shards); logs in experiments/logs/
+running instance_statistics/run_instance_statistics.py on 5 cores (5 shards); logs in experiments/logs/

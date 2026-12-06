@@ -1,0 +1,2 @@
+running 5_6_measured_repair/run_repair_comparison.py on 5 cores (5 shards); logs in experiments/logs/
+./run_all.sh: line 35: 58486 Terminated: 15          $SAGE_PY "$@" --shard "$i/$JOBS" > "logs/$(basename "$1" .py)_$(echo "$*" | tr -c 'a-zA-Z0-9' '_' | tail -c 40)_shard$i.log" 2>&1

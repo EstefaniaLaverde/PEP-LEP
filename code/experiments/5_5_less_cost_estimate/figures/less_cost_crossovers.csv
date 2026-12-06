@@ -1,0 +1,17 @@
+curve,representation,strategy,crossover_x
+symmetric,monomial_based,guided,0.04586561505969592
+symmetric,list_based,naive,0.040159973383257656
+asymmetric a=0.001,list_based,naive,0.0795544940005633
+asymmetric a=0.001,list_based,weighted,0.11079376791322469
+asymmetric a=0.005,list_based,naive,0.06917828961592287
+asymmetric a=0.005,list_based,weighted,0.10665502120079927
+asymmetric a=0.01,list_based,naive,0.07015294574203847
+asymmetric a=0.01,list_based,weighted,0.11035930415595141
+asymmetric a=0.015,list_based,naive,0.05753476797491306
+asymmetric a=0.015,list_based,weighted,0.10297172440380425
+asymmetric a=0.02,monomial_based,naive,0.19465421458620888
+asymmetric a=0.02,monomial_based,guided,0.1905113204789118
+asymmetric a=0.02,list_based,naive,0.0584967338684701
+asymmetric a=0.02,list_based,weighted,0.1010069449985984
+z_alpha0,list_based,naive,0.09152116843711754
+z_alpha0,list_based,weighted,0.12080430046443907

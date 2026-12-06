@@ -1,0 +1,154 @@
+[repair] preset=5.6 shard=(2, 5) instances=532 algorithm-runs=1900 time limits={16: 60, 32: 120, 64: 300, 124: 600, 252: 600} delta=0.05 K_B=1 -> /Users/estefanialaverdebecerra/Documents/Personal Files/GitHubPersonal/PEP-LEP/code/experiments/5_6_measured_repair/results/repair_5_6_shard2of5.csv
+[repair] upper bound if every run hit its limit: 119.1 h (real time is much lower: successes are fast and infeasible runs are skipped)
+  [381/532] n=124 sym_p0.001 monomial_based seed=3 r_v=0 r_max=3 eps=0 nu=53 u=0 | naive_prange=correct(0.0s) | elapsed=2s
+  [382/532] n=124 sym_p0.001 list_based seed=3 r_v=1 r_max=3 eps=2 nu=53 u=2 | naive_prange=correct(0.0s) | elapsed=2s
+  [383/532] n=124 sym_p0.01 monomial_based seed=3 r_v=2 r_max=10 eps=2 nu=53 u=2 | naive_prange=correct(0.0s) | elapsed=5s
+  [384/532] n=124 sym_p0.01 list_based seed=3 r_v=4 r_max=12 eps=7 nu=54 u=4 | naive_prange=correct(0.0s) | elapsed=5s
+  [385/532] n=124 sym_p0.05 monomial_based seed=3 r_v=16 r_max=35 eps=19 nu=61 u=17 | naive_prange=failed_time(600.0s) | elapsed=607s
+  [386/532] n=124 sym_p0.05 list_based seed=3 r_v=28 r_max=38 eps=37 nu=56 u=31 | naive_prange=failed_time(600.0s) | elapsed=1207s
+  [387/532] n=124 asym_a0.001_b0.01 monomial_based seed=3 r_v=1 r_max=5 eps=1 nu=53 u=1 | naive_prange=correct(0.0s) | elapsed=1209s
+  [388/532] n=124 asym_a0.001_b0.01 list_based seed=3 r_v=5 r_max=9 eps=6 nu=54 u=5 | naive_prange=correct(0.0s) | elapsed=1209s
+  [389/532] n=124 asym_a0.001_b0.05 monomial_based seed=3 r_v=11 r_max=14 eps=11 nu=53 u=11 | naive_prange=correct(0.8s) | elapsed=1212s
+  [390/532] n=124 asym_a0.001_b0.05 list_based seed=3 r_v=18 r_max=23 eps=25 nu=54 u=20 | naive_prange=failed_time(600.0s) | elapsed=1812s
+  [391/532] n=124 asym_a0.001_b0.1 monomial_based seed=3 r_v=16 r_max=22 eps=16 nu=52 u=16 | naive_prange=correct(138.4s) | elapsed=1952s
+  [392/532] n=124 asym_a0.001_b0.1 list_based seed=3 r_v=32 r_max=39 eps=50 nu=62 u=37 | naive_prange=failed_time(600.0s) | elapsed=2552s
+  [393/532] n=124 asym_a0.001_b0.15 monomial_based seed=3 r_v=20 r_max=28 eps=20 nu=53 u=20 | naive_prange=failed_time(600.0s) | elapsed=3154s
+  [394/532] n=124 asym_a0.001_b0.15 list_based seed=3 r_v=43 r_max=46 eps=62 nu=65 u=49 | naive_prange=failed_time(600.0s) | elapsed=3754s
+  [395/532] n=124 asym_a0.001_b0.2 monomial_based seed=3 r_v=32 r_max=34 eps=32 nu=55 u=32 | naive_prange=failed_time(600.0s) | elapsed=4356s
+  [396/532] n=124 asym_a0.001_b0.2 list_based seed=3 r_v=42 r_max=47 eps=61 nu=60 u=46 | naive_prange=failed_time(600.0s) | elapsed=4957s
+  [397/532] n=124 asym_a0.005_b0.01 monomial_based seed=3 r_v=1 r_max=9 eps=1 nu=54 u=1 | naive_prange=correct(0.0s) | elapsed=4959s
+  [398/532] n=124 asym_a0.005_b0.01 list_based seed=3 r_v=5 r_max=10 eps=7 nu=53 u=6 | naive_prange=correct(0.0s) | elapsed=4959s
+  [399/532] n=124 asym_a0.005_b0.05 monomial_based seed=3 r_v=7 r_max=16 eps=7 nu=53 u=7 | naive_prange=correct(0.1s) | elapsed=4961s
+  [400/532] n=124 asym_a0.005_b0.05 list_based seed=3 r_v=27 r_max=31 eps=37 nu=59 u=30 | naive_prange=failed_time(600.0s) | elapsed=5561s
+  [401/532] n=124 asym_a0.005_b0.1 monomial_based seed=3 r_v=21 r_max=25 eps=21 nu=54 u=21 | naive_prange=failed_time(600.0s) | elapsed=6163s
+  [402/532] n=124 asym_a0.005_b0.1 list_based seed=3 r_v=26 r_max=39 eps=37 nu=59 u=31 | naive_prange=failed_time(600.0s) | elapsed=6763s
+  [403/532] n=124 asym_a0.005_b0.15 monomial_based seed=3 r_v=22 r_max=30 eps=23 nu=55 u=22 | naive_prange=failed_time(600.0s) | elapsed=7365s
+  [404/532] n=124 asym_a0.005_b0.15 list_based seed=3 r_v=39 r_max=44 eps=50 nu=62 u=41 | naive_prange=failed_time(600.0s) | elapsed=7965s
+  [405/532] n=124 asym_a0.005_b0.2 monomial_based seed=3 r_v=32 r_max=35 eps=33 nu=54 u=32 | naive_prange=failed_time(600.0s) | elapsed=8567s
+  [406/532] n=124 asym_a0.005_b0.2 list_based seed=3 r_v=40 r_max=49 eps=57 nu=66 u=46 | naive_prange=failed_time(600.0s) | elapsed=9167s
+  [407/532] n=124 asym_a0.01_b0.01 monomial_based seed=3 r_v=2 r_max=10 eps=2 nu=53 u=2 | naive_prange=correct(0.0s) | elapsed=9169s
+  [408/532] n=124 asym_a0.01_b0.01 list_based seed=3 r_v=4 r_max=12 eps=7 nu=54 u=4 | naive_prange=correct(0.0s) | elapsed=9169s
+  [409/532] n=124 asym_a0.01_b0.05 monomial_based seed=3 r_v=14 r_max=18 eps=14 nu=53 u=14 | naive_prange=correct(18.1s) | elapsed=9189s
+  [410/532] n=124 asym_a0.01_b0.05 list_based seed=3 r_v=16 r_max=27 eps=21 nu=55 u=17 | naive_prange=failed_time(600.0s) | elapsed=9790s
+  [411/532] n=124 asym_a0.01_b0.1 monomial_based seed=3 r_v=14 r_max=25 eps=14 nu=54 u=14 | naive_prange=correct(0.4s) | elapsed=9792s
+  [412/532] n=124 asym_a0.01_b0.1 list_based seed=3 r_v=21 r_max=37 eps=28 nu=57 u=23 | naive_prange=failed_time(600.0s) | elapsed=10392s
+  [413/532] n=124 asym_a0.01_b0.15 monomial_based seed=3 r_v=22 r_max=32 eps=22 nu=57 u=22 | naive_prange=failed_time(600.0s) | elapsed=10994s
+  [414/532] n=124 asym_a0.01_b0.15 list_based seed=3 r_v=36 r_max=44 eps=49 nu=56 u=37 | weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=12194s
+  [415/532] n=124 asym_a0.01_b0.2 monomial_based seed=3 r_v=33 r_max=37 eps=35 nu=58 u=33 | guided_prange=correct(0.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=13396s
+  [416/532] n=124 asym_a0.01_b0.2 list_based seed=3 r_v=41 r_max=48 eps=62 nu=64 u=47 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=15196s
+  [417/532] n=124 asym_a0.015_b0.01 monomial_based seed=3 r_v=1 r_max=14 eps=1 nu=55 u=1 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=15198s
+  [418/532] n=124 asym_a0.015_b0.01 list_based seed=3 r_v=4 r_max=16 eps=6 nu=53 u=5 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=15198s
+  [419/532] n=124 asym_a0.015_b0.05 monomial_based seed=3 r_v=13 r_max=22 eps=13 nu=58 u=13 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(2.8s) | elapsed=15203s
+  [420/532] n=124 asym_a0.015_b0.05 list_based seed=3 r_v=22 r_max=27 eps=31 nu=55 u=25 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=17003s
+  [421/532] n=124 asym_a0.015_b0.1 monomial_based seed=3 r_v=13 r_max=27 eps=14 nu=57 u=13 | guided_prange=correct(0.0s) weighted_prange=correct(0.2s) naive_prange=correct(8.5s) | elapsed=17013s
+  [422/532] n=124 asym_a0.015_b0.1 list_based seed=3 r_v=31 r_max=40 eps=41 nu=58 u=36 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=18813s
+  [423/532] n=124 asym_a0.015_b0.15 monomial_based seed=3 r_v=26 r_max=34 eps=26 nu=63 u=26 | guided_prange=wrong(0.0s) weighted_prange=correct(1.6s) naive_prange=failed_time(600.0s) | elapsed=19417s
+  [424/532] n=124 asym_a0.015_b0.15 list_based seed=3 r_v=40 r_max=47 eps=60 nu=67 u=49 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=21217s
+  [425/532] n=124 asym_a0.015_b0.2 monomial_based seed=3 r_v=31 r_max=38 eps=34 nu=55 u=31 | guided_prange=correct(2.6s) weighted_prange=correct(379.5s) naive_prange=failed_time(600.0s) | elapsed=22201s
+  [426/532] n=124 asym_a0.015_b0.2 list_based seed=3 r_v=44 r_max=48 eps=66 nu=62 u=51 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=24001s
+  [427/532] n=124 asym_a0.02_b0.01 monomial_based seed=3 r_v=8 r_max=15 eps=8 nu=54 u=8 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.1s) | elapsed=24003s
+  [428/532] n=124 asym_a0.02_b0.01 list_based seed=3 r_v=15 r_max=21 eps=18 nu=56 u=15 | guided_prange=correct(5.9s) weighted_prange=correct(1.0s) naive_prange=correct(59.0s) | elapsed=24069s
+  [429/532] n=124 asym_a0.02_b0.05 monomial_based seed=3 r_v=12 r_max=23 eps=12 nu=57 u=12 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(10.5s) | elapsed=24081s
+  [430/532] n=124 asym_a0.02_b0.05 list_based seed=3 r_v=12 r_max=28 eps=16 nu=55 u=13 | guided_prange=correct(1.3s) weighted_prange=correct(0.6s) naive_prange=correct(133.7s) | elapsed=24217s
+  [431/532] n=124 asym_a0.02_b0.1 monomial_based seed=3 r_v=20 r_max=31 eps=21 nu=59 u=20 | guided_prange=correct(0.0s) weighted_prange=correct(0.4s) naive_prange=failed_time(600.0s) | elapsed=24819s
+  [432/532] n=124 asym_a0.02_b0.1 list_based seed=3 r_v=28 r_max=39 eps=36 nu=60 u=29 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=26619s
+  [433/532] n=124 asym_a0.02_b0.15 monomial_based seed=3 r_v=19 r_max=35 eps=21 nu=58 u=20 | guided_prange=correct(0.0s) weighted_prange=correct(0.3s) naive_prange=failed_time(600.0s) | elapsed=27221s
+  [434/532] n=124 asym_a0.02_b0.15 list_based seed=3 r_v=40 r_max=46 eps=60 nu=62 u=45 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=29021s
+  [435/532] n=124 asym_a0.02_b0.2 monomial_based seed=3 r_v=30 r_max=39 eps=35 nu=58 u=30 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=30823s
+  [436/532] n=124 asym_a0.02_b0.2 list_based seed=3 r_v=48 r_max=49 eps=68 nu=60 u=54 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=32623s
+  [437/532] n=124 zA0_b0.01 monomial_based seed=3 r_v=1 r_max=4 eps=1 nu=52 u=1 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=32625s
+  [438/532] n=124 zA0_b0.01 list_based seed=3 r_v=4 r_max=8 eps=4 nu=53 u=4 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=32625s
+  [439/532] n=124 zA0_b0.05 monomial_based seed=3 r_v=6 r_max=13 eps=6 nu=52 u=6 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=32627s
+  [440/532] n=124 zA0_b0.05 list_based seed=3 r_v=16 r_max=24 eps=22 nu=55 u=18 | guided_prange=correct(13.9s) weighted_prange=correct(8.5s) naive_prange=failed_time(600.0s) | elapsed=33249s
+  [441/532] n=124 zA0_b0.1 monomial_based seed=3 r_v=10 r_max=20 eps=10 nu=52 u=10 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.3s) | elapsed=33251s
+  [442/532] n=124 zA0_b0.1 list_based seed=3 r_v=31 r_max=36 eps=46 nu=58 u=35 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=35051s
+  [443/532] n=124 zA0_b0.15 monomial_based seed=3 r_v=26 r_max=27 eps=26 nu=53 u=26 | guided_prange=correct(0.0s) weighted_prange=correct(0.1s) naive_prange=failed_time(600.0s) | elapsed=35653s
+  [444/532] n=124 zA0_b0.15 list_based seed=3 r_v=38 r_max=44 eps=55 nu=65 u=45 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=37453s
+  [445/532] n=124 zA0_b0.2 monomial_based seed=3 r_v=29 r_max=33 eps=29 nu=53 u=29 | guided_prange=correct(0.0s) weighted_prange=correct(1.8s) naive_prange=failed_time(600.0s) | elapsed=38057s
+  [446/532] n=124 zA0_b0.2 list_based seed=3 r_v=48 r_max=48 eps=68 nu=63 u=55 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) naive_prange=failed_time(600.0s) | elapsed=39857s
+  [447/532] n=124 zB0_a0.001 monomial_based seed=3 r_v=1 r_max=2 eps=1 nu=53 u=1 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39858s
+  [448/532] n=124 zB0_a0.001 list_based seed=3 r_v=0 r_max=2 eps=0 nu=52 u=0 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39858s
+  [449/532] n=124 zB0_a0.005 monomial_based seed=3 r_v=1 r_max=7 eps=1 nu=54 u=1 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39860s
+  [450/532] n=124 zB0_a0.005 list_based seed=3 r_v=2 r_max=5 eps=3 nu=53 u=3 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39860s
+  [451/532] n=124 zB0_a0.01 monomial_based seed=3 r_v=1 r_max=7 eps=1 nu=53 u=1 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39861s
+  [452/532] n=124 zB0_a0.01 list_based seed=3 r_v=3 r_max=7 eps=4 nu=52 u=3 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39861s
+  [453/532] n=124 zB0_a0.015 monomial_based seed=3 r_v=3 r_max=11 eps=3 nu=53 u=3 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39863s
+  [454/532] n=124 zB0_a0.015 list_based seed=3 r_v=4 r_max=12 eps=5 nu=53 u=5 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39863s
+  [455/532] n=124 zB0_a0.02 monomial_based seed=3 r_v=4 r_max=15 eps=4 nu=53 u=4 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39864s
+  [456/532] n=124 zB0_a0.02 list_based seed=3 r_v=2 r_max=14 eps=3 nu=55 u=3 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) naive_prange=correct(0.0s) | elapsed=39864s
+  [457/532] n=252 sym_p0.001 monomial_based seed=3 r_v=3 r_max=8 eps=3 nu=105 u=3 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=39871s
+  [458/532] n=252 sym_p0.001 list_based seed=3 r_v=1 r_max=5 eps=2 nu=104 u=2 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=39871s
+  [459/532] n=252 sym_p0.01 monomial_based seed=3 r_v=9 r_max=25 eps=11 nu=111 u=9 | guided_prange=correct(0.2s) weighted_prange=correct(0.0s) | elapsed=39878s
+  [460/532] n=252 sym_p0.01 list_based seed=3 r_v=20 r_max=32 eps=25 nu=110 u=23 | guided_prange=correct(0.1s) weighted_prange=correct(5.3s) | elapsed=39884s
+  [461/532] n=252 sym_p0.05 monomial_based seed=3 r_v=65 r_max=72 eps=88 nu=122 u=69 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=41090s
+  [462/532] n=252 sym_p0.05 list_based seed=3 r_v=63 r_max=74 eps=89 nu=123 u=73 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=42291s
+  [463/532] n=252 asym_a0.001_b0.01 monomial_based seed=3 r_v=4 r_max=12 eps=4 nu=106 u=4 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=42297s
+  [464/532] n=252 asym_a0.001_b0.01 list_based seed=3 r_v=9 r_max=20 eps=13 nu=110 u=12 | guided_prange=correct(0.0s) weighted_prange=correct(0.1s) | elapsed=42298s
+  [465/532] n=252 asym_a0.001_b0.05 monomial_based seed=3 r_v=20 r_max=29 eps=20 nu=104 u=20 | guided_prange=correct(0.0s) weighted_prange=correct(1.1s) | elapsed=42305s
+  [466/532] n=252 asym_a0.001_b0.05 list_based seed=3 r_v=35 r_max=52 eps=47 nu=112 u=39 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=43506s
+  [467/532] n=252 asym_a0.001_b0.1 monomial_based seed=3 r_v=32 r_max=44 eps=33 nu=106 u=32 | guided_prange=correct(0.0s) weighted_prange=correct(18.8s) | elapsed=43530s
+  [468/532] n=252 asym_a0.001_b0.1 list_based seed=3 r_v=65 r_max=77 eps=90 nu=121 u=77 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=44731s
+  [469/532] n=252 asym_a0.001_b0.15 monomial_based seed=3 r_v=42 r_max=57 eps=42 nu=109 u=42 | guided_prange=correct(0.0s) weighted_prange=correct(3.9s) | elapsed=44741s
+  [470/532] n=252 asym_a0.001_b0.15 list_based seed=3 r_v=77 r_max=91 eps=119 nu=127 u=93 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=45942s
+  [471/532] n=252 asym_a0.001_b0.2 monomial_based seed=3 r_v=54 r_max=68 eps=57 nu=112 u=54 | guided_prange=correct(5.3s) weighted_prange=failed_time(600.0s) | elapsed=46553s
+  [472/532] n=252 asym_a0.001_b0.2 list_based seed=3 r_v=89 r_max=96 eps=129 nu=129 u=102 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=47754s
+  [473/532] n=252 asym_a0.005_b0.01 monomial_based seed=3 r_v=7 r_max=18 eps=7 nu=108 u=7 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=47760s
+  [474/532] n=252 asym_a0.005_b0.01 list_based seed=3 r_v=7 r_max=20 eps=10 nu=106 u=9 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=47761s
+  [475/532] n=252 asym_a0.005_b0.05 monomial_based seed=3 r_v=19 r_max=35 eps=19 nu=109 u=19 | guided_prange=correct(0.0s) weighted_prange=correct(0.4s) | elapsed=47767s
+  [476/532] n=252 asym_a0.005_b0.05 list_based seed=3 r_v=43 r_max=58 eps=62 nu=117 u=54 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=48968s
+  [477/532] n=252 asym_a0.005_b0.1 monomial_based seed=3 r_v=31 r_max=50 eps=34 nu=110 u=32 | guided_prange=correct(0.1s) weighted_prange=correct(56.8s) | elapsed=49031s
+  [478/532] n=252 asym_a0.005_b0.1 list_based seed=3 r_v=64 r_max=81 eps=95 nu=126 u=80 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=50231s
+  [479/532] n=252 asym_a0.005_b0.15 monomial_based seed=3 r_v=44 r_max=61 eps=47 nu=113 u=44 | guided_prange=correct(1.4s) weighted_prange=failed_time(600.0s) | elapsed=50839s
+  [480/532] n=252 asym_a0.005_b0.15 list_based seed=3 r_v=76 r_max=92 eps=121 nu=140 u=98 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=52040s
+  [481/532] n=252 asym_a0.005_b0.2 monomial_based seed=3 r_v=56 r_max=71 eps=60 nu=111 u=57 | guided_prange=correct(1.8s) weighted_prange=failed_time(600.0s) | elapsed=52648s
+  [482/532] n=252 asym_a0.005_b0.2 list_based seed=3 r_v=88 r_max=97 eps=131 nu=129 u=103 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=53848s
+  [483/532] n=252 asym_a0.01_b0.01 monomial_based seed=3 r_v=9 r_max=25 eps=11 nu=111 u=9 | guided_prange=correct(0.2s) weighted_prange=correct(0.0s) | elapsed=53855s
+  [484/532] n=252 asym_a0.01_b0.01 list_based seed=3 r_v=20 r_max=32 eps=25 nu=110 u=23 | guided_prange=correct(0.1s) weighted_prange=correct(5.3s) | elapsed=53861s
+  [485/532] n=252 asym_a0.01_b0.05 monomial_based seed=3 r_v=27 r_max=40 eps=31 nu=113 u=28 | guided_prange=correct(8.6s) weighted_prange=correct(32.1s) | elapsed=53908s
+  [486/532] n=252 asym_a0.01_b0.05 list_based seed=3 r_v=39 r_max=55 eps=60 nu=111 u=47 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=55108s
+  [487/532] n=252 asym_a0.01_b0.1 monomial_based seed=3 r_v=42 r_max=56 eps=45 nu=114 u=43 | guided_prange=correct(0.5s) weighted_prange=failed_time(600.0s) | elapsed=55715s
+  [488/532] n=252 asym_a0.01_b0.1 list_based seed=3 r_v=58 r_max=80 eps=89 nu=123 u=69 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=56916s
+  [489/532] n=252 asym_a0.01_b0.15 monomial_based seed=3 r_v=44 r_max=65 eps=51 nu=114 u=46 | guided_prange=correct(202.9s) weighted_prange=failed_time(600.0s) | elapsed=57725s
+  [490/532] n=252 asym_a0.01_b0.15 list_based seed=3 r_v=79 r_max=92 eps=117 nu=125 u=94 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=58926s
+  [491/532] n=252 asym_a0.01_b0.2 monomial_based seed=3 r_v=63 r_max=74 eps=73 nu=115 u=65 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=60132s
+  [492/532] n=252 asym_a0.01_b0.2 list_based seed=3 r_v=81 r_max=96 eps=121 nu=131 u=93 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=61332s
+  [493/532] n=252 asym_a0.015_b0.01 monomial_based seed=3 r_v=14 r_max=33 eps=18 nu=114 u=14 | guided_prange=correct(48.0s) weighted_prange=correct(18.6s) | elapsed=61405s
+  [494/532] n=252 asym_a0.015_b0.01 list_based seed=3 r_v=21 r_max=34 eps=30 nu=111 u=24 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=62606s
+  [495/532] n=252 asym_a0.015_b0.05 monomial_based seed=3 r_v=23 r_max=45 eps=27 nu=117 u=23 | guided_prange=correct(116.9s) weighted_prange=correct(135.8s) | elapsed=62865s
+  [496/532] n=252 asym_a0.015_b0.05 list_based seed=3 r_v=44 r_max=59 eps=60 nu=116 u=48 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=64066s
+  [497/532] n=252 asym_a0.015_b0.1 monomial_based seed=3 r_v=39 r_max=59 eps=49 nu=119 u=41 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=65272s
+  [498/532] n=252 asym_a0.015_b0.1 list_based seed=3 r_v=58 r_max=80 eps=86 nu=119 u=66 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=66473s
+  [499/532] n=252 asym_a0.015_b0.15 monomial_based seed=3 r_v=50 r_max=66 eps=61 nu=116 u=52 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=67679s
+  [500/532] n=252 asym_a0.015_b0.15 list_based seed=3 r_v=79 r_max=91 eps=113 nu=126 u=92 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=68879s
+  [501/532] n=252 asym_a0.015_b0.2 monomial_based seed=3 r_v=53 r_max=75 eps=64 nu=115 u=53 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=70086s
+  [502/532] n=252 asym_a0.015_b0.2 list_based seed=3 r_v=88 r_max=97 eps=137 nu=126 u=102 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=71286s
+  [503/532] n=252 asym_a0.02_b0.01 monomial_based seed=3 r_v=21 r_max=40 eps=29 nu=112 u=23 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=72493s
+  [504/532] n=252 asym_a0.02_b0.01 list_based seed=3 r_v=24 r_max=36 eps=32 nu=113 u=27 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=73694s
+  [505/532] n=252 asym_a0.02_b0.05 monomial_based seed=3 r_v=34 r_max=51 eps=40 nu=119 u=35 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=74900s
+  [506/532] n=252 asym_a0.02_b0.05 list_based seed=3 r_v=45 r_max=64 eps=64 nu=118 u=53 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=76101s
+  [507/532] n=252 asym_a0.02_b0.1 monomial_based seed=3 r_v=48 r_max=62 eps=58 nu=122 u=50 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=77307s
+  [508/532] n=252 asym_a0.02_b0.1 list_based seed=3 r_v=66 r_max=80 eps=93 nu=119 u=74 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=78508s
+  [509/532] n=252 asym_a0.02_b0.15 monomial_based seed=3 r_v=56 r_max=73 eps=65 nu=116 u=58 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=79714s
+  [510/532] n=252 asym_a0.02_b0.15 list_based seed=3 r_v=69 r_max=90 eps=103 nu=124 u=83 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=80915s
+  [511/532] n=252 asym_a0.02_b0.2 monomial_based seed=3 r_v=57 r_max=77 eps=72 nu=122 u=60 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=82121s
+  [512/532] n=252 asym_a0.02_b0.2 list_based seed=3 r_v=95 r_max=98 eps=145 nu=127 u=111 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=83321s
+  [513/532] n=252 zA0_b0.01 monomial_based seed=3 r_v=4 r_max=7 eps=4 nu=103 u=4 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=83327s
+  [514/532] n=252 zA0_b0.01 list_based seed=3 r_v=3 r_max=15 eps=4 nu=105 u=4 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=83328s
+  [515/532] n=252 zA0_b0.05 monomial_based seed=3 r_v=15 r_max=24 eps=15 nu=103 u=15 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=83333s
+  [516/532] n=252 zA0_b0.05 list_based seed=3 r_v=47 r_max=54 eps=69 nu=115 u=58 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=84534s
+  [517/532] n=252 zA0_b0.1 monomial_based seed=3 r_v=29 r_max=41 eps=31 nu=104 u=29 | guided_prange=correct(0.0s) weighted_prange=correct(10.2s) | elapsed=84548s
+  [518/532] n=252 zA0_b0.1 list_based seed=3 r_v=65 r_max=76 eps=87 nu=115 u=72 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=85749s
+  [519/532] n=252 zA0_b0.15 monomial_based seed=3 r_v=33 r_max=52 eps=34 nu=104 u=33 | guided_prange=correct(0.0s) weighted_prange=correct(4.5s) | elapsed=85757s
+  [520/532] n=252 zA0_b0.15 list_based seed=3 r_v=78 r_max=89 eps=113 nu=122 u=89 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=86958s
+  [521/532] n=252 zA0_b0.2 monomial_based seed=3 r_v=58 r_max=65 eps=60 nu=104 u=58 | guided_prange=correct(0.1s) weighted_prange=failed_time(600.0s) | elapsed=87562s
+  [522/532] n=252 zA0_b0.2 list_based seed=3 r_v=87 r_max=97 eps=132 nu=130 u=101 | guided_prange=failed_time(600.0s) weighted_prange=failed_time(600.0s) | elapsed=88762s
+  [523/532] n=252 zB0_a0.001 monomial_based seed=3 r_v=0 r_max=6 eps=0 nu=105 u=0 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=88766s
+  [524/532] n=252 zB0_a0.001 list_based seed=3 r_v=1 r_max=2 eps=1 nu=103 u=1 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=88766s
+  [525/532] n=252 zB0_a0.005 monomial_based seed=3 r_v=6 r_max=11 eps=6 nu=107 u=6 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=88770s
+  [526/532] n=252 zB0_a0.005 list_based seed=3 r_v=4 r_max=9 eps=5 nu=104 u=5 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=88770s
+  [527/532] n=252 zB0_a0.01 monomial_based seed=3 r_v=4 r_max=20 eps=5 nu=109 u=4 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=88774s
+  [528/532] n=252 zB0_a0.01 list_based seed=3 r_v=6 r_max=16 eps=9 nu=106 u=9 | guided_prange=correct(0.0s) weighted_prange=correct(0.0s) | elapsed=88774s
+  [529/532] n=252 zB0_a0.015 monomial_based seed=3 r_v=13 r_max=27 eps=15 nu=109 u=12 | guided_prange=correct(2.0s) weighted_prange=correct(0.6s) | elapsed=88780s
+  [530/532] n=252 zB0_a0.015 list_based seed=3 r_v=17 r_max=22 eps=22 nu=107 u=20 | guided_prange=correct(0.0s) weighted_prange=correct(2.4s) | elapsed=88783s
+  [531/532] n=252 zB0_a0.02 monomial_based seed=3 r_v=19 r_max=34 eps=26 nu=117 u=22 | guided_prange=correct(90.9s) weighted_prange=correct(40.9s) | elapsed=88918s
+  [532/532] n=252 zB0_a0.02 list_based seed=3 r_v=9 r_max=24 eps=11 nu=106 u=10 | guided_prange=correct(0.0s) weighted_prange=correct(0.1s) | elapsed=88919s

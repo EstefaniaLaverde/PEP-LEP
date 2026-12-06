@@ -1,0 +1,11 @@
+[z_channel] 200 instances (x 2 representations) -> /Users/estefanialaverdebecerra/Documents/Personal Files/GitHubPersonal/PEP-LEP/code/experiments/5_2_approximation_quality/results/z_channel_comparison_shard2of5.csv
+  [20/200] n=16 q=11 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.94 row_acc(two-vector)=0.81 (0s)
+  [40/200] n=16 q=127 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.94 row_acc(two-vector)=0.75 (0s)
+  [60/200] n=32 q=11 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.91 row_acc(two-vector)=0.94 (0s)
+  [80/200] n=32 q=127 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=1.00 row_acc(two-vector)=0.94 (1s)
+  [100/200] n=64 q=11 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.56 row_acc(two-vector)=0.89 (2s)
+  [120/200] n=64 q=127 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.97 row_acc(two-vector)=0.95 (3s)
+  [140/200] n=124 q=11 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.69 row_acc(two-vector)=0.87 (5s)
+  [160/200] n=124 q=127 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.96 row_acc(two-vector)=0.88 (11s)
+  [180/200] n=256 q=11 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.55 row_acc(two-vector)=0.91 (20s)
+  [200/200] n=256 q=127 z_beta0 alpha=0.02 beta=0.0 seed=3 row_acc(matrix)=0.87 row_acc(two-vector)=0.89 (46s)
